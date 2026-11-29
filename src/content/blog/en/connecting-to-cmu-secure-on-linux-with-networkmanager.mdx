@@ -1,0 +1,55 @@
+---
+id: connecting-to-cmu-secure-on-linux-with-networkmanager
+title: Connecting to CMU-SECURE on Linux with NetworkManager
+pubDate: 2026-11-28
+upDate: 2026-11-28
+category: note
+---
+
+Here's a short tutorial on connecting to CMU-SECURE on linux with NetworkManager, primarily as a reference for future me. I'm using NetworkManager with the default backend, which is `wpa_supplicant`. If you are using `iwd` as the backend, there's a workaround that does not check the certificate of the wifi, though I would not recommend doing that. So you should research on your own if you really want to use `iwd`, or just use switch back to the default one and reboot before you proceed.
+
+## Use NetworkManager (`nmcli`) to Connect
+
+First run `nmcli device status` to get the device name.
+
+Now, to configure the CMU-SECURE connection, fill in the device name (e.g. `wlan0`) and your Andrew ID in the following command, then run it.
+
+```sh
+# if you are using the iwd backend, delete the system-ca-certs and the domain-suffix-match lines
+nmcli con add \
+type wifi \
+con-name "CMU-SECURE" \
+ifname '<DEVICE_NAME>' \
+ssid "CMU-SECURE" \
+wifi-sec.key-mgmt wpa-eap \
+802-1x.eap peap \
+802-1x.phase2-auth mschapv2 \
+802-1x.system-ca-certs yes \
+802-1x.domain-suffix-match wireless.cmu.edu \
+802-1x.identity '<YOUR_ANDREW_ID>'
+```
+
+Finally, to connect to CMU-SECURE, simply run the following and input your password followed by the prompt, then you are good to go!
+
+```sh
+nmcli --ask con up CMU-SECURE
+```
+
+If you run into trouble, try delete the connection config for a fresh start. Also note that if a "CMU-SECURE" profile already exists, the previous `con add` will create a separate one. Thus, you should delete the config for a fresh start.
+
+```sh
+nmcli con delete CMU-SECURE
+```
+
+## If You Encounter Certificate Issues
+
+Download the certificate from [the official CMU-SECURE setup guide](https://www.cmu.edu/computing/services/endpoint/network-access/wireless/how-to/connect.html).
+Here's the [direct download link](https://comodoca.my.salesforce.com/sfc/p/#1N000002Ljih/a/3l000000VZ4M/ie5Sho19m8SLjTZkH_VL8efOD1qyGFt9h5Ju1ddtbKQ) that is shown on the page.
+
+To install the certificate on linux, we copy it to the certificate folder (shown here is for arch linux, so check your distribution's certificate directory) and update the trusted store:
+
+```sh
+sudo cp ~/Downloads/"SHA-2 Root USERTrust RSA Certification Authority.crt" /etc/ca-certificates/trust-source/anchors/
+
+sudo update-ca-trust
+```
