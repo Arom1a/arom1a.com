@@ -17,10 +17,12 @@ const { title = "Home - Aromia" } = Astro.props;
     <title>{title}</title>
   </head>
 
-  <body class="bg-bg-color text-text-primary">
+  <body class="bg-bg-color text-text-primary flex flex-col min-h-screen">
     <Header />
-    <div class="mx-auto min-h-auto max-w-4xl min-w-0 px-3 py-4">
-      <slot />
+    <div class="mx-auto min-h-auto max-w-4xl min-w-0 px-3 py-4 flex flex-col w-full grow">
+      <div class="grow">
+        <slot />
+      </div>
       <Footer />
     </div>
   </body>
