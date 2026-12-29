@@ -8,6 +8,7 @@ endOfLine: lf
 plugins:
   - "prettier-plugin-astro"
   - "prettier-plugin-tailwindcss"
+tailwindStylesheet: "./src/style/global.css"
 overrides:
   - files: "*.astro"
     options:

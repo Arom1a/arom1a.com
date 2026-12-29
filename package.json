@@ -21,7 +21,7 @@
     "oxlint": "^1.90.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "prettier-plugin-tailwindcss": "^0.0.0-insiders.5b27f94",
     "sharp": "^0.35.5",
     "smol-toml": "^1.9.1",
     "tailwindcss": "^4.3.3",

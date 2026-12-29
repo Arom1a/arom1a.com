@@ -8,16 +8,16 @@ const bookmarks = parse(bookmarksToml) as Record<string, Record<string, string>>
 ---
 
 <CommonLayout title="Bookmarks - Aromia">
-  <h1 class="text-text-bright mb-6 text-2xl">bookmarks</h1>
+  <h1 class="mb-6 text-2xl text-text-bright">bookmarks</h1>
 
   <div class="grid grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] gap-6">
     {Object.entries(bookmarks).map(([category, links]) => (
-      <section class="border-theme-muted border p-4">
-        <h2 class="text-text-bright mb-3 text-center text-lg">{category}</h2>
+      <section class="border border-theme-muted p-4">
+        <h2 class="mb-3 text-center text-lg text-text-bright">{category}</h2>
         <ul class="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-4 text-sm leading-none">
           {Object.entries(links).map(([title, href]) => (
             <li>
-              <a href={href} class="hover:text-text-bright wrap-break-word hover:underline">
+              <a href={href} class="wrap-break-word hover:text-text-bright hover:underline">
                 {title}
               </a>
             </li>
@@ -27,8 +27,8 @@ const bookmarks = parse(bookmarksToml) as Record<string, Record<string, string>>
     ))}
   </div>
 
-  <div class="text-text-muted flex items-center text-sm mt-8 -mb-9">
-    <Info size={14} class="shrink-0 mr-1" aria-hidden="true" />
+  <div class="mt-8 -mb-9 flex items-center text-sm text-text-muted">
+    <Info size={14} class="mr-1 shrink-0" aria-hidden="true" />
     <p>
       this page (and only this page) will be cached for offline availability using{" "}
       <a href="/sw.js" class="underline hover:text-theme">

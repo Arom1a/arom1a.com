@@ -20,8 +20,8 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 <CommonLayout title={`${post.data.title} - Aromia`}>
   <article class="prose max-w-none pt-10">
     <section class="mb-10">
-      <h1 class="text-text-bright mb-2 text-center">{post.data.title}</h1>
-      <div class="text-text-muted mx-auto flex w-fit gap-5 text-sm">
+      <h1 class="mb-2 text-center text-text-bright">{post.data.title}</h1>
+      <div class="mx-auto flex w-fit gap-5 text-sm text-text-muted">
         <time datetime={post.data.pubDate.toISOString()}>
           published {formatDate(post.data.pubDate)}
         </time>

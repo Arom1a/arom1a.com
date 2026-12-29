@@ -31,10 +31,10 @@ const items = [...groups.values()].map((group) => {
 
 <CommonLayout title="Blog - Aromia">
   <div class="mb-4 flex items-baseline justify-between">
-    <h1 class="text-text-bright text-2xl">blog</h1>
+    <h1 class="text-2xl text-text-bright">blog</h1>
     <button
       id="lang-toggle"
-      class="text-text-muted hover:text-text-primary cursor-pointer text-sm"
+      class="cursor-pointer text-sm text-text-muted hover:text-text-primary"
       aria-label="Switch to Chinese"
     >
       中文
@@ -52,11 +52,11 @@ const items = [...groups.values()].map((group) => {
           data-zh-title={item.zh.title}
           class="flex h-11 items-center gap-3"
         >
-          <span data-title class="text-text-bright truncate">
+          <span data-title class="truncate text-text-bright">
             {item.en.title}
           </span>
-          <span class="border-theme-muted flex-1 border-b border-dotted" />
-          <time class="text-text-muted shrink-0 text-sm" datetime={item.date.toISOString()}>
+          <span class="flex-1 border-b border-dotted border-theme-muted" />
+          <time class="shrink-0 text-sm text-text-muted" datetime={item.date.toISOString()}>
             {item.date.toISOString().slice(0, 10).replaceAll("-", ".")}
           </time>
         </a>
