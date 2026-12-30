@@ -33,8 +33,10 @@
 }
 
 @utility styled-link {
-  @apply text-theme underline decoration-theme-muted transition-colors;
-
+  @apply text-theme underline decoration-theme-muted;
+  &:visited {
+    @apply text-theme-muted;
+  }
   &:hover {
     @apply text-theme-bright decoration-theme-bright;
   }
