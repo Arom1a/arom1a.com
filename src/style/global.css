@@ -7,6 +7,10 @@
   font-display: swap;
 }
 
+:root {
+  --theme-hue: 300deg;
+}
+
 /* dark mode first */
 @theme {
   /* across all themes */
@@ -16,7 +20,7 @@
   --color-bg-color: oklch(0.2 0.01 300);
   --color-bg-muted: color-mix(in oklch, var(--color-bg-color), black 30%);
   --color-theme-bright: color-mix(in oklch, var(--color-theme), white 40%);
-  --color-theme: oklch(0.7 0.15 300);
+  --color-theme: oklch(0.7 0.15 var(--theme-hue));
   --color-theme-muted: color-mix(in oklch, var(--color-theme), black 30%);
   --color-text-bright: oklch(95% 0.01 300);
   --color-text-primary: oklch(80% 0.01 300);

@@ -24,3 +24,21 @@ const canonical = new URL(canonicalPath, Astro.site ?? Astro.url).href;
   href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&display=swap"
   rel="stylesheet"
 />
+
+<!-- theme hue cyclc -->
+<script is:inline>
+  // cycle theme color hue from 300 (lavender) on 0101 (winter)
+  // to 340 (pink) on 0701 (summer) then back to 300 (lavender)
+  (() => {
+    const now = new Date();
+    const yearStart = new Date(now.getFullYear(), 0, 1);
+    const summerStart = new Date(now.getFullYear(), 6, 1);
+    const yearEnd = new Date(now.getFullYear() + 1, 0, 1);
+    const progress =
+      now < summerStart
+        ? (now - yearStart) / (summerStart - yearStart)
+        : 1 - (now - summerStart) / (yearEnd - summerStart);
+    const hue = 300 + 40 * progress;
+    document.documentElement.style.setProperty("--theme-hue", `${hue.toFixed(1)}deg`);
+  })();
+</script>
