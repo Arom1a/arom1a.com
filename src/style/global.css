@@ -21,6 +21,17 @@
   --color-bg-color: oklch(0 0 0);
 }
 
+/* better link style */
+@layer base {
+  a {
+    @apply text-theme underline decoration-theme-muted transition-colors;
+
+    &:hover {
+      @apply decoration-theme;
+    }
+  }
+}
+
 /* tailwind topygraphy patch */
 .prose {
   --tw-prose-body: var(--color-text-primary);
@@ -48,5 +59,14 @@
 
   code:not(pre code) {
     @apply rounded bg-neutral-800 px-1.5 py-0.5;
+  }
+
+  /* better link style in prose */
+  a {
+    @apply text-theme underline decoration-theme-muted transition-colors;
+
+    &:hover {
+      @apply decoration-theme;
+    }
   }
 }
