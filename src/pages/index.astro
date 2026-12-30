@@ -1,25 +1,35 @@
 ---
+import { Image } from "astro:assets";
 import CommonLayout from "../layouts/CommonLayout.astro";
+import decorArtbook from "../images/decor-artbook.png";
 ---
 
 <CommonLayout>
-  <div>
-    <p>hi, this is aromia~</p>
+  <div class="space-y-4 text-justify text-lg text-pretty hyphens-auto">
+    <h1 class="text-4xl font-bold text-text-bright">
+      hi, this is <span class="text-theme-bright">aromia</span>~
+    </h1>
 
     <p>
       i'm a sophomore studying computer science at CMU. i'm interested in high-performance
       algorithms and efficient software, with a growing curiosity about performance optimization.
     </p>
 
-    <p>
+    <p class="mb-0">
       i find the biggest happiness in helping others feeling emotionally secure and in having my
       thoughts understood. understanding people and pursuing knowledge are what make my life
       meaningful.
     </p>
 
-    <p class="text-center">
-      <i>"the hope to be a better person"</i>
-    </p>
+    <figure class="text-center text-sm">
+      <a href="https://libraryofruina.wiki.gg/wiki/Hod" class="inline-block decoration-0">
+        <!-- stolen from libraryofruina.wiki.gg -->
+        <!-- prettier-ignore -->
+        <Image src={decorArtbook} alt="lor upper decoration" class="mx-auto -scale-y-100" />
+        <blockquote class="lor-font-style">the hope to be a better person</blockquote>
+        <Image src={decorArtbook} alt="lor lower decoration" class="mx-auto" />
+      </a>
+    </figure>
 
     <!-- <p>i have a habit of collecting stuff. come take a look at my collections!</p> -->
     <!-- <ul> -->
@@ -27,10 +37,26 @@ import CommonLayout from "../layouts/CommonLayout.astro";
     <!--   <li>- colors (mostly purple and violet!)</li> -->
     <!--   <li>- gems</li> -->
     <!-- </ul> -->
-    <p>
-      check out more details in <a href="/about">the about page</a>
-    </p>
+    <!-- <p> -->
+    <!--   want to know more? read{" "} -->
+    <!--   <a href="/about/" class="styled-link"> -->
+    <!--     the about page -->
+    <!--   </a> -->
+    <!--   ! -->
+    <!-- </p> -->
+  </div>
 
-    <p>i stand with lgbtqia 🏳️‍🌈!</p>
+  <div class="prose mt-auto -mb-8">
+    <blockquote>i stand with lgbtqia 🏳️‍🌈</blockquote>
   </div>
 </CommonLayout>
+
+<style>
+  /* stolen from libraryofruina.wiki.gg */
+  .lor-font-style {
+    font-family: "AritaBuri", serif;
+    color: #edc382;
+    font-weight: bold;
+    text-shadow: 0 0 2px #edc382;
+  }
+</style>
