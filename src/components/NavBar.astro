@@ -1,31 +1,41 @@
+---
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { id: "home-nav", label: "home", href: "/" },
+  { id: "blog-nav", label: "blog", href: "/blog/" },
+  { id: "about-nav", label: "about", href: "/about/" },
+  { id: "bookmarks-nav", label: "bookmarks", href: "/bookmarks/" },
+  { id: "photos-nav", label: "photos", href: "/photos/" },
+];
+
+const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+---
+
 <div class="mx-auto flex max-w-5xl items-center justify-between px-3 pt-3 pb-2">
-  <p class="font-theme font-copperplate text-3xl font-bold">
+  <p class="font-copperplate text-3xl font-bold text-theme-bright">
     <a href="https://arom1a.com">Arom1a.com</a>
   </p>
-  <div class="flex gap-4">
-    <p class="nav">
-      <a href="/">home</a>
-    </p>
-    <p class="nav">
-      <a href="/blog/">blog</a>
-    </p>
-    <p class="nav">
-      <a href="/about/">about</a>
-    </p>
-    <p class="nav">
-      <a href="/bookmarks/">bookmarks</a>
-    </p>
-    <p class="nav">
-      <a href="/photos/">photos</a>
-    </p>
-    <p class="nav">
-      <a href="/friends/">friends</a>
-    </p>
-  </div>
+  <nav class="flex gap-4">
+    {navItems.map((item) => (
+      <p class:list={["nav", { "nav-active": isActive(item.href) }]} id={item.id}>
+        <a href={item.href}>{item.label}</a>
+      </p>
+    ))}
+  </nav>
 </div>
 
 <style>
+  @reference "../style/global.css";
+
   .nav {
     @apply hover:underline;
+  }
+
+  .nav-active {
+    @apply text-theme-bright underline decoration-theme-muted transition-colors;
+    &:hover {
+      @apply decoration-theme-bright;
+    }
   }
 </style>
